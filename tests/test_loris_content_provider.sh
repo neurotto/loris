@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-image=${LORIS_IMAGE:-docker.io/scilus/loris:29.0.0-chart0.5.0}
+image=${LORIS_IMAGE:-docker.io/scilus/loris:29.0.0-chart0.5.2}
 fixtures="$ROOT/tests/fixtures/content_provider"
 
 docker run --rm --network none -v "$fixtures:/fixtures:ro" \

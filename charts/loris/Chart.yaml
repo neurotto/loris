@@ -2,5 +2,5 @@ apiVersion: v2
 name: loris
 description: Central LORIS development portal and optional read-only NFS BIDS site mounts
 type: application
-version: 0.5.1
+version: 0.5.2
 appVersion: 29.0.0

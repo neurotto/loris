@@ -32,7 +32,7 @@ Chart version: **0.5.1**.
 - Helm 3 and a Kubernetes cluster supporting `apps/v1`, `batch/v1`, and
   `networking.k8s.io/v1`. Scheduled imports use CronJob `spec.timeZone`; Kubernetes
   1.27 or later is recommended when enabling them.
-- Pull access to `docker.io/scilus/loris:29.0.0-chart0.5.0` and `mariadb:10.11.10`.
+- Pull access to `docker.io/scilus/loris:29.0.0-chart0.5.2` and `mariadb:10.11.10`.
   Confirm image availability before installation. A replacement LORIS image must
   retain the chart's bootstrap scripts, runtime dependencies, and patches; an
   arbitrary upstream image is not interchangeable.
@@ -447,7 +447,7 @@ using MNE and LORIS's chunk writer. Other supported formats retain upstream
 chunk generation. Generated chunks live on writable application storage, never
 on the read-only site export.
 The chart-compatible image fixes the pinned chunk writer's swapped sample-count
-and downsampling metadata fields. Use `29.0.0-chart0.5.0` or a verified derivative,
+and downsampling metadata fields. Use `29.0.0-chart0.5.2` or a verified derivative,
 not the older `29.0.0` image tag.
 
 Discovery ignores hidden directories and the root `derivatives` directory.
@@ -623,7 +623,7 @@ values are listed below.
 | ------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `enabled`                           | `false`                                             | Render chart resources. With the default, no workloads are created.                          |
 | `image.repository`                  | `docker.io/scilus/loris`                            | Custom LORIS image repository.                                                               |
-| `image.tag`                         | `29.0.0-chart0.5.0`                                 | Chart-compatible image tag; the LORIS application remains 29.0.0.                              |
+| `image.tag`                         | `29.0.0-chart0.5.2`                                 | Chart-compatible image tag; the LORIS application remains 29.0.0.                              |
 | `image.digest`                      | `""`                                                | Optional `sha256:` digest with 64 lowercase hexadecimal characters; pins content when set. |
 | `image.pullPolicy`                  | `IfNotPresent`                                      | Pull policy for portal and import containers.                                                |
 | `database.image`                    | `mariadb:10.11.10`                                  | Bundled database image; pulled with `IfNotPresent`.                                        |
@@ -798,7 +798,7 @@ Tests live in the repository's `tests/` directory:
 | ---------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------- |
 | `python3 -m pytest tests --ignore tests/test_loris_bids_setup.py` | Python 3.12+, `sqlalchemy>=2`, `pytest` | Discovery ledger, content fingerprints, review-gated import views, and provider chunk paths. |
 | `bash tests/test_loris_chart.sh`                     | `helm`, jq-compatible `yq` (Debian package `yq`)        | Rendered resources and values validation.       |
-| `bash tests/test_loris_bids_integration.sh`          | Docker, the `scilus/loris:29.0.0-chart0.5.0` and `mariadb:10.11.10` images | All `test_loris_bids_*` suites, including real LORIS-MRI imports, in the image. |
+| `bash tests/test_loris_bids_integration.sh`          | Docker, the `scilus/loris:29.0.0-chart0.5.2` and `mariadb:10.11.10` images | All `test_loris_bids_*` suites, including real LORIS-MRI imports, in the image. |
 | `node tests/test_loris_brainbrowser.js`              | Node.js, Docker                                        | BrainBrowser React mount and on-demand content retry patches. |
 | `bash tests/test_loris_content_provider.sh`          | Docker, an image built with `content-provider.patch` | Provider contract: ready, pending, unavailable, malformed responses, timeout, path validation, and EEG chunks. |
 | `bash tests/test_loris_diagnostics.sh`, `bash tests/test_loris_module_manager.sh` | A running local portal (`run-local.sh`) | Diagnostics and Module Manager guards.          |
