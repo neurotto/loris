@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const relative = 'modules/brainbrowser/js/brainbrowser.loris.js';
 const original = execFileSync('docker', [
   'run', '--rm', '--network', 'none', '--entrypoint', 'cat',
-  process.env.LORIS_IMAGE || 'scilus/loris:29.0.0-chart0.5.0',
+  process.env.LORIS_IMAGE || 'scilus/loris:29.0.0-chart0.5.2',
   '/var/www/loris/' + relative,
 ], {encoding: 'utf8'});
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'loris-brainbrowser-'));

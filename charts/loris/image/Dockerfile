@@ -1,8 +1,8 @@
 FROM node:22-bookworm-slim AS node
 FROM composer:2 AS composer
-FROM php:8.4.27-apache-bookworm@sha256:e4fb8001898613d5d0d00eabbae33b9c30b050698b522f15d864bb0bac916945
+FROM php:8.4.28-apache-bookworm@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb
 
-RUN php -r 'if (version_compare(PHP_VERSION, "8.4.27", "<")) { fwrite(STDERR, "PHP >= 8.4.27 is required for CVE-2026-109618 and CVE-2026-109619.\n"); exit(1); }'
+RUN php -r 'if (version_compare(PHP_VERSION, "8.4.28", "<")) { fwrite(STDERR, "PHP >= 8.4.28 is required for its PHP and bundled brotli security fixes.\n"); exit(1); }'
 
 ARG LORIS_VERSION=29.0.0
 ARG LORIS_MRI_VERSION=29.0.0

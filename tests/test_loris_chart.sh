@@ -41,7 +41,7 @@ rendered=$(render_chart '{"enabled": true}')
 assert_resources 'tag-only image remains supported for the app and all init containers' '
     [.[] | select(.kind == "Deployment" and .metadata.name == "loris") |
         .spec.template.spec | (.containers + .initContainers)[] | .image] |
-    length == 5 and all(.[]; . == "docker.io/scilus/loris:29.0.0-chart0.5.0")'
+    length == 5 and all(.[]; . == "docker.io/scilus/loris:29.0.0-chart0.5.2")'
 
 digest="sha256:$(printf '%064d' 1)"
 values=$(printf '{"enabled":true,"image":{"digest":"%s"},"loris":{"data":{"persistence":{"enabled":true}}},
@@ -52,7 +52,7 @@ assert_resources 'digest pins the app, bootstrap, discovery and ledger initializ
     [.[] | select((.kind == "Deployment" and .metadata.name == "loris") or .kind == "CronJob") |
         (if .kind == "CronJob" then .spec.jobTemplate.spec else .spec end) |
         .template.spec | (.containers + (.initContainers // []))[] | .image] |
-    length == 7 and all(.[]; . == $image)' --arg image "docker.io/scilus/loris:29.0.0-chart0.5.0@$digest"
+    length == 7 and all(.[]; . == $image)' --arg image "docker.io/scilus/loris:29.0.0-chart0.5.2@$digest"
 
 if render_chart '{"enabled":true,"image":{"digest":"sha256:invalid"}}' >/dev/null 2>&1; then
     printf 'FAIL: invalid image digest must not render\n' >&2
